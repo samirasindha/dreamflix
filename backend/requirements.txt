@@ -1,2 +1,8 @@
-psycopg[binary]==3.2.*
+fastapi==0.168.*
+uvicorn[standard]==0.58.*
+psycopg[binary,pool]==3.2.*
+argon2-cffi==25.*
+email-validator==2.*
 python-dotenv==1.*
+pytest==9.*
+httpx==0.29.*
