@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16
+    container_name: dreamflix-db
+    environment:
+      POSTGRES_USER: dreamflix
+      POSTGRES_PASSWORD: dreamflix
+      POSTGRES_DB: dreamflix
+    ports:
+      - "5434:5432"
+    volumes:
+      - dreamflix-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dreamflix"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  dreamflix-pgdata:

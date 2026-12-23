@@ -1,0 +1,96 @@
+{
+  "ready": [
+    {
+      "slug": "into-the-spiral",
+      "name": "Into the Spiral",
+      "logline": "A slow fall into an endless fractal coastline that never repeats.",
+      "tags": ["abstract", "calm"],
+      "duration_seconds": 8
+    },
+    {
+      "slug": "ember-colony",
+      "name": "Ember Colony",
+      "logline": "Glowing cells are born, crowd together and burn out in a tiny living world.",
+      "tags": ["abstract", "life"],
+      "duration_seconds": 8
+    },
+    {
+      "slug": "dusk-drift",
+      "name": "Dusk Drift",
+      "logline": "Sunset colors melt into each other. Put it on and breathe.",
+      "tags": ["calm", "ambient"],
+      "duration_seconds": 8
+    },
+    {
+      "slug": "rule-110",
+      "name": "Rule 110",
+      "logline": "One simple rule, one line at a time, and somehow a whole pattern appears.",
+      "tags": ["abstract", "retro"],
+      "duration_seconds": 8
+    },
+    {
+      "slug": "triangle-garden",
+      "name": "Triangle Garden",
+      "logline": "Triangles inside triangles inside triangles, shifting like leaves.",
+      "tags": ["abstract", "calm"],
+      "duration_seconds": 8
+    },
+    {
+      "slug": "midnight-moss",
+      "name": "Midnight Moss",
+      "logline": "Green life spreads and fades across a dark night field.",
+      "tags": ["life", "ambient"],
+      "duration_seconds": 8
+    }
+  ],
+  "concepts": [
+    {
+      "slug": "cat-bakery-paris",
+      "name": "The Tiny Bakery",
+      "logline": "A cat runs a tiny bakery in Paris.",
+      "prompt": "A cat in a small apron runs a tiny bakery in Paris, warm morning light, croissants on wooden shelves, cozy handmade animation style.",
+      "tags": ["cozy", "animals"],
+      "duration_seconds": 10
+    },
+    {
+      "slug": "octopus-lighthouse",
+      "name": "Keeper of the Light",
+      "logline": "An octopus keeps a lighthouse running through a stormy night.",
+      "prompt": "A friendly octopus tends a lighthouse lamp during a storm, waves crashing below, warm lamp glow against blue night, storybook style.",
+      "tags": ["cozy", "animals", "adventure"],
+      "duration_seconds": 8
+    },
+    {
+      "slug": "tea-robot",
+      "name": "Steeped",
+      "logline": "A little robot learns to make the perfect cup of tea.",
+      "prompt": "A small round robot carefully pours tea into a cup in a sunny kitchen, steam rising, soft pastel colors, gentle camera push in.",
+      "tags": ["cozy", "robots"],
+      "duration_seconds": 6
+    },
+    {
+      "slug": "rainy-train",
+      "name": "Window Seat",
+      "logline": "Rain on a train window as the countryside rolls by.",
+      "prompt": "View from a train window on a rainy evening, raindrops sliding down the glass, blurred green hills and lit farmhouses passing, calm mood.",
+      "tags": ["calm", "ambient"],
+      "duration_seconds": 10
+    },
+    {
+      "slug": "paper-boat",
+      "name": "Paper Voyage",
+      "logline": "A paper boat sails down a city gutter after a storm.",
+      "prompt": "A folded paper boat floats down a rain-filled street gutter, reflections of shop lights in the water, low camera following the boat.",
+      "tags": ["adventure", "calm"],
+      "duration_seconds": 8
+    },
+    {
+      "slug": "snail-courier",
+      "name": "Express Delivery",
+      "logline": "The slowest courier in the forest is determined to deliver on time.",
+      "prompt": "A snail with a tiny mail bag crawls along a mossy log in a sunlit forest, dew drops, close-up macro look, playful tone.",
+      "tags": ["cozy", "animals"],
+      "duration_seconds": 5
+    }
+  ]
+}
