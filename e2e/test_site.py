@@ -32,6 +32,10 @@ def test_list_button_sends_guests_to_signup_and_back(page: Page, new_email):
     page.get_by_role("button", name="+ My list").click()
     expect(page).to_have_url(re.compile(r"/login\?next=/title/tea-robot$"))
     page.get_by_role("link", name="Make an account").click()
+    # Wait for the sign-up page itself. On a slow machine the login page (which
+    # also has an Email box) is still on screen for a moment after the click,
+    # and typing into it would be lost when the sign-up page replaces it.
+    expect(page.get_by_role("heading", name="Make an account")).to_be_visible()
     page.get_by_label("Email").fill(new_email)
     page.get_by_label("Password").fill(PASSWORD)
     page.get_by_role("button", name="Sign up").click()
@@ -73,6 +77,7 @@ def test_logout_and_wrong_password(signed_in: Page, new_email):
     page.get_by_role("button", name="Log out").click()
     page.goto("/watchlist")
     expect(page).to_have_url(re.compile(r"/login\?next=/watchlist$"))
+    expect(page.get_by_role("heading", name="Welcome back")).to_be_visible()
     page.get_by_label("Email").fill(new_email)
     page.get_by_label("Password").fill("not my password")
     page.get_by_role("button", name="Log in").click()

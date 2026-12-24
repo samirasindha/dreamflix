@@ -3,6 +3,7 @@ through it like a person would.
 
     .venv/bin/python -m pytest e2e            # headless
     .venv/bin/python -m pytest e2e --headed --slowmo 300   # watch it
+    E2E_CPU_THROTTLE=4 ./scripts/e2e.sh   # pretend to be a slow machine (like CI)
 """
 import os
 import sys
@@ -12,6 +13,7 @@ from pathlib import Path
 import httpx
 import psycopg
 import pytest
+from playwright.sync_api import expect
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +29,20 @@ def pytest_configure(config):
         httpx.get(f"{SITE}/api/health", timeout=3).raise_for_status()
     except Exception:
         sys.exit(f"\nThe app isn't running at {SITE}. Start it with ./scripts/dev.sh first.\n")
+
+
+# CI machines are slower than a laptop, so give pages a little longer.
+expect.set_options(timeout=10_000)
+
+
+@pytest.fixture
+def page(page):
+    """Optionally slow the browser's CPU down, to catch timing bugs that only
+    show up on slow machines (GitHub's runners found two)."""
+    rate = float(os.environ.get("E2E_CPU_THROTTLE", "1"))
+    if rate > 1:
+        page.context.new_cdp_session(page).send("Emulation.setCPUThrottlingRate", {"rate": rate})
+    return page
 
 
 @pytest.fixture(scope="session")
@@ -50,6 +66,7 @@ def new_email():
 def signed_in(page, new_email):
     """A page whose browser is logged in as a brand new account."""
     page.goto("/signup")
+    expect(page.get_by_role("heading", name="Make an account")).to_be_visible()
     page.get_by_label("Name").fill("Tester")
     page.get_by_label("Email").fill(new_email)
     page.get_by_label("Password").fill(PASSWORD)

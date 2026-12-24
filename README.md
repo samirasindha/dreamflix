@@ -64,7 +64,7 @@ The browser only ever talks to Next.js, which forwards `/api` and `/media` to Fa
 
 The browser tests run against a production build on separate ports (`./scripts/e2e.sh`). I learned that the hard way: the Next.js dev server compiles each page the first time you visit it, and that was resetting forms halfway through a test.
 
-CI caught a bug my Mac never showed. FastAPI saves a request's database changes after it has already sent the response, so on GitHub's slower machines a test sometimes used a brand-new API token a split second before it was saved, and got "unauthorized." I reproduced it by adding an artificial 0.3 second delay to the save step, then made every endpoint that creates a session or token save before it answers. The full test suite now passes even with that delay switched on.
+CI caught a bug my Mac never showed. FastAPI saves a request's database changes after it has already sent the response, so on GitHub's slower machines a test sometimes used a brand-new API token a split second before it was saved, and got "unauthorized." I reproduced it by adding an artificial 0.3 second delay to the save step, then made every endpoint that creates a session or token save before it answers. The full test suite now passes even with that delay switched on. The same CI run then caught a timing problem in a browser test (it typed into the login page in the instant before the sign-up page replaced it). Now `E2E_CPU_THROTTLE=4 ./scripts/e2e.sh` runs the browser tests on a slowed-down CPU, so I can catch that kind of thing on my own laptop.
 
 ## Run it yourself
 

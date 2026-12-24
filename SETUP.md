@@ -36,6 +36,7 @@ Look inside the database: `docker exec -it dreamflix-db psql -U dreamflix`
 - `./scripts/e2e.sh` browser tests. Builds the site and runs its own copy on
   ports 8100/3100, so it works whether or not dev.sh is running.
   Add `--headed --slowmo 300` to watch the browser click through.
+  `E2E_CPU_THROTTLE=4 ./scripts/e2e.sh` slows the browser's CPU 4x, like CI's slower machines.
 - `cd backend && ../.venv/bin/python -m pytest -q` API, MCP and live-update tests.
 - `.venv/bin/python scripts/check_db.py` schema rules.
 - `.venv/bin/python scripts/load_test.py` load test (app must be running);
