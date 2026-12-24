@@ -8,3 +8,4 @@ media/posters/
 frontend/*.tsbuildinfo
 .pytest_cache/
 frontend/.next-e2e/
+results/
