@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { useLiveVersion } from "@/components/LiveUpdates";
 import { Grid } from "@/components/TitleCard";
 import { api, type Title } from "@/lib/api";
 
 export default function WatchlistPage() {
   const { user, loading } = useAuth();
+  const version = useLiveVersion();
   const router = useRouter();
   const [titles, setTitles] = useState<Title[] | null>(null);
 
@@ -19,7 +21,7 @@ export default function WatchlistPage() {
       return;
     }
     api<{ titles: Title[] }>("/api/watchlist").then((d) => setTitles(d.titles));
-  }, [user, loading, router]);
+  }, [user, loading, router, version]);
 
   if (!titles) return <p className="page muted">Loading...</p>;
 

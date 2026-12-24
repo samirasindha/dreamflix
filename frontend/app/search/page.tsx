@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { useLiveVersion } from "@/components/LiveUpdates";
 import { Grid } from "@/components/TitleCard";
 import { api, type Title } from "@/lib/api";
 
@@ -10,6 +11,7 @@ function Results() {
   const params = useSearchParams();
   const q = params.get("q") ?? "";
   const { user, loading } = useAuth();
+  const version = useLiveVersion();
   const [results, setResults] = useState<Title[] | null>(null);
 
   useEffect(() => {
@@ -21,7 +23,7 @@ function Results() {
     return () => {
       current = false;
     };
-  }, [q, user, loading]);
+  }, [q, user, loading, version]);
 
   return (
     <div className="page">

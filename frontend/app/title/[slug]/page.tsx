@@ -2,6 +2,7 @@
 
 import { use, useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { useLiveVersion } from "@/components/LiveUpdates";
 import { dreamColors, Row } from "@/components/TitleCard";
 import WatchlistButton from "@/components/WatchlistButton";
 import { api, ApiError, type TitleDetail } from "@/lib/api";
@@ -9,16 +10,16 @@ import { api, ApiError, type TitleDetail } from "@/lib/api";
 export default function TitlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const { user, loading } = useAuth();
+  const version = useLiveVersion();
   const [title, setTitle] = useState<TitleDetail | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
     if (loading) return;
-    setTitle(null);
     api<TitleDetail>(`/api/titles/${slug}`)
       .then(setTitle)
       .catch((e) => setError(e instanceof ApiError && e.status === 404 ? "We couldn't find that title." : e.message));
-  }, [slug, user, loading]);
+  }, [slug, user, loading, version]);
 
   if (error) return <p className="page error">{error}</p>;
   if (!title) return <p className="page muted">Loading...</p>;

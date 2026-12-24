@@ -4,7 +4,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import Request
 from psycopg.rows import dict_row
-from psycopg_pool import ConnectionPool
+from psycopg_pool import AsyncConnectionPool
 
 ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
@@ -14,15 +14,28 @@ MEDIA_DIR = (ROOT / os.environ.get("MEDIA_DIR", "media")).resolve()
 # Set COOKIE_SECURE=1 once the site is served over HTTPS.
 COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "0") == "1"
 
-def make_pool() -> ConnectionPool:
-    return ConnectionPool(
-        DATABASE_URL, min_size=1, max_size=10,
+def make_pool() -> AsyncConnectionPool:
+    return AsyncConnectionPool(
+        DATABASE_URL, min_size=2, max_size=10, timeout=10,
         kwargs={"row_factory": dict_row}, open=False,
     )
 
 
-def get_conn(request: Request):
+async def get_conn(request: Request):
     """FastAPI dependency: one pooled connection per request, committed at
-    the end (or rolled back if the request raised)."""
-    with request.app.state.pool.connection() as conn:
+    the end (or rolled back if the request raised).
+
+    Everything is async. An earlier version used sync endpoints, and the
+    load test found a deadlock: under load every worker thread sat waiting
+    for a pooled connection while the connections were held by requests
+    that needed a free thread to finish."""
+    async with request.app.state.pool.connection() as conn:
         yield conn
+
+
+async def one(conn, sql: str, params=None) -> dict | None:
+    return await (await conn.execute(sql, params)).fetchone()
+
+
+async def all_rows(conn, sql: str, params=None) -> list[dict]:
+    return await (await conn.execute(sql, params)).fetchall()

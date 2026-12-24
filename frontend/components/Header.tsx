@@ -38,6 +38,9 @@ export default function Header() {
       <nav className="nav">
         <Link href="/" className={pathname === "/" ? "active" : ""}>Home</Link>
         <Link href="/watchlist" className={pathname === "/watchlist" ? "active" : ""}>My list</Link>
+        {user && (
+          <Link href="/settings" className={pathname === "/settings" ? "active" : ""}>Assistant</Link>
+        )}
       </nav>
       <form className="search" role="search" onSubmit={(e) => e.preventDefault()}>
         <input

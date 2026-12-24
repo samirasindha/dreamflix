@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AuthProvider } from "@/components/AuthProvider";
 import Header from "@/components/Header";
+import { LiveUpdates } from "@/components/LiveUpdates";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,10 +15,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <AuthProvider>
-          <Suspense>
-            <Header />
-          </Suspense>
-          <main>{children}</main>
+          <LiveUpdates>
+            <Suspense>
+              <Header />
+            </Suspense>
+            <main>{children}</main>
+          </LiveUpdates>
         </AuthProvider>
       </body>
     </html>

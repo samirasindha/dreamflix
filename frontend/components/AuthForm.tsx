@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "./AuthProvider";
 
 /** Only follow ?next= to pages on this site, never to another domain. */
@@ -20,6 +20,10 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const [name, setName] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  // Fields and button stay locked until React has loaded, so nothing typed
+  // or clicked in the first instant is lost or sent as a plain HTML form.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -41,8 +45,9 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   return (
     <div className="page auth">
-      <form className="auth-card" onSubmit={submit}>
+      <form className="auth-card" method="post" onSubmit={submit}>
         <h1>{mode === "login" ? "Welcome back" : "Make an account"}</h1>
+        <fieldset className="auth-fields" disabled={!ready}>
         {mode === "signup" && (
           <label>
             Name <span className="muted">(optional)</span>
@@ -65,8 +70,9 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
           />
         </label>
         {mode === "signup" && <p className="hint">At least 8 characters.</p>}
+        </fieldset>
         {error && <p className="error" role="alert">{error}</p>}
-        <button className="btn wide" disabled={busy}>
+        <button className="btn wide" disabled={busy || !ready}>
           {busy ? "One moment..." : mode === "login" ? "Log in" : "Sign up"}
         </button>
         <p className="muted switch">

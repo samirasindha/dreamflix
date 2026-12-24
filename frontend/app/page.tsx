@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { useLiveVersion } from "@/components/LiveUpdates";
 import { Row } from "@/components/TitleCard";
 import { api, type Section } from "@/lib/api";
 
 export default function Home() {
   const { user, loading } = useAuth();
+  const version = useLiveVersion();
   const [sections, setSections] = useState<Section[] | null>(null);
   const [error, setError] = useState("");
 
@@ -16,7 +18,7 @@ export default function Home() {
     api<{ sections: Section[] }>("/api/home")
       .then((d) => setSections(d.sections))
       .catch((e) => setError(e.message));
-  }, [user, loading]);
+  }, [user, loading, version]);
 
   if (error) return <p className="page error">{error}</p>;
   if (!sections) return <p className="page muted">Loading...</p>;
