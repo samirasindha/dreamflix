@@ -28,7 +28,13 @@ async def get_conn(request: Request):
     Everything is async. An earlier version used sync endpoints, and the
     load test found a deadlock: under load every worker thread sat waiting
     for a pooled connection while the connections were held by requests
-    that needed a free thread to finish."""
+    that needed a free thread to finish.
+
+    Note: FastAPI runs the end of this dependency (the commit) AFTER the
+    response has been sent. Any endpoint whose change the client may use
+    straight away (a new session, a new token) must `await conn.commit()`
+    itself before returning. CI caught this: on GitHub's slower machines a
+    freshly made token was sometimes used before it was saved."""
     async with request.app.state.pool.connection() as conn:
         yield conn
 

@@ -60,6 +60,7 @@ async def start_session(conn, response: Response, user_id) -> None:
         "INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (%s, %s, %s)",
         (_token_hash(token), user_id, expires),
     )
+    await conn.commit()   # saved before the browser gets the cookie (see db.get_conn)
     response.set_cookie(
         COOKIE_NAME, token,
         max_age=SESSION_DAYS * 86400, httponly=True, samesite="lax",
@@ -71,6 +72,7 @@ async def end_session(conn, request: Request, response: Response) -> None:
     token = request.cookies.get(COOKIE_NAME)
     if token:
         await conn.execute("DELETE FROM sessions WHERE token_hash = %s", (_token_hash(token),))
+        await conn.commit()   # logged out for real before we answer
     response.delete_cookie(COOKIE_NAME, path="/")
 
 

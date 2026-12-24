@@ -299,6 +299,7 @@ async def create_token(body: TokenIn, conn=Depends(get_conn), user=Depends(curre
         "RETURNING id, name, prefix, created_at",
         (user["id"], body.name.strip(), token_hash, prefix),
     )
+    await conn.commit()   # usable the moment the client sees it (see db.get_conn)
     return {**row, "token": token}   # the only time the full token is shown
 
 
@@ -313,6 +314,7 @@ async def revoke_token(token_id: str, conn=Depends(get_conn), user=Depends(curre
         raise HTTPException(404, "Token not found.")
     if cur.rowcount == 0:
         raise HTTPException(404, "Token not found.")
+    await conn.commit()   # revoked for real before we answer
     return Response(status_code=204)
 
 
